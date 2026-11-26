@@ -1,6 +1,5 @@
 import react from '@vitejs/plugin-react'
 import { promises as fs } from 'fs'
-import { getLastCommit } from 'git-last-commit'
 import jotaiDebugLabel from 'jotai/babel/plugin-debug-label'
 import jotaiReactRefresh from 'jotai/babel/plugin-react-refresh'
 import path from 'node:path'
@@ -10,11 +9,10 @@ import { defineConfig } from 'vite'
 import type { PluginOption } from 'vite'
 
 // https://vitejs.dev/config/
-export default defineConfig(async ({ mode }) => {
-  const latestCommitHash = await new Promise<string>((resolve) => {
-    return getLastCommit((err, commit) => (err ? 'unknown' : resolve(commit.shortHash)))
-  })
+export default defineConfig(({ mode }) => {
+  const latestCommitHash = process.env.GITHUB_SHA?.slice(0, 7) ?? 'local'
   return {
+    base: process.env.GITHUB_PAGES_BASE || '/',
     plugins: [
       react({ babel: { plugins: [jotaiDebugLabel, jotaiReactRefresh] } }),
       visualizer() as PluginOption,

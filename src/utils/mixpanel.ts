@@ -12,7 +12,7 @@ import {
 import type { InfoPanelType } from '@/typings'
 import type { PronunciationType } from '@/typings'
 import { useAtomValue } from 'jotai'
-import mixpanel from 'mixpanel-browser'
+const mixpanel = { track: (_event: string, _properties?: unknown) => undefined }
 import { useCallback } from 'react'
 
 export type starAction = 'star' | 'dismiss'
