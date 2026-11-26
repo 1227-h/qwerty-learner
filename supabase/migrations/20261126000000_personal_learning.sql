@@ -20,17 +20,19 @@ alter table public.personal_words enable row level security;
 alter table public.personal_attempts enable row level security;
 
 revoke all on public.personal_words, public.personal_attempts from anon, authenticated;
-grant select on public.personal_words to authenticated;
+grant select, insert, update on public.personal_words to authenticated;
 grant select, insert on public.personal_attempts to authenticated;
 
 create policy "Read own words" on public.personal_words for select to authenticated using ((select auth.uid()) = user_id);
+create policy "Insert own words" on public.personal_words for insert to authenticated with check ((select auth.uid()) = user_id);
+create policy "Update own words" on public.personal_words for update to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
 create policy "Read own attempts" on public.personal_attempts for select to authenticated using ((select auth.uid()) = user_id);
 create policy "Record own attempts" on public.personal_attempts for insert to authenticated with check ((select auth.uid()) = user_id);
 
 create function public.merge_personal_words(changes jsonb)
 returns void
 language plpgsql
-security definer
+security invoker
 set search_path = ''
 as $$
 declare owner_id uuid := auth.uid();
