@@ -1,6 +1,6 @@
 # Qwerty Learner 个人版
 
-基于 [RealKai42/qwerty-learner](https://github.com/RealKai42/qwerty-learner) 修改，保留 GPL-3.0 许可与原版桌面打字练习。新增个人词本、TXT 导入、查询补充、听写和错词复习。手机打开站点会进入触屏可用的个人词本。
+基于 [RealKai42/qwerty-learner](https://github.com/RealKai42/qwerty-learner) 修改，保留 GPL-3.0 许可。电脑和手机首页都使用原版的打字练习，手机可以唤起触屏键盘。顶部「我的词本」提供 TXT 导入、词条补充、听写和错词复习。
 
 TXT 每行一个英文单词或短语，可用制表符附上已有的中文释义。每批最多 300 条。内置词库缺失的资料会尝试从 Free Dictionary API 查询，无法核实的项目保留空白供编辑。中文谐音是根据音标生成的近似提示。个人词本发音使用浏览器的英语语音。
 

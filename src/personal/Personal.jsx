@@ -136,7 +136,7 @@ export default function Personal() {
 
   return <main className="qp-page">
     <header className="qp-header">
-      <a className="qp-back" href={window.innerWidth <= 600 ? 'https://github.com/1227-h/qwerty-learner' : import.meta.env.BASE_URL}><ChevronLeft size={17} /> Qwerty Learner</a>
+      <a className="qp-back" href={import.meta.env.BASE_URL}><ChevronLeft size={17} /> Qwerty Learner</a>
       <div className="qp-account"><span>{status}</span>{supabase && <button onClick={() => setAuthOpen(!authOpen)} disabled={busy}><LogIn size={16} /> {session ? '账户' : '登录'}</button>}</div>
     </header>
     <div className="qp-shell">

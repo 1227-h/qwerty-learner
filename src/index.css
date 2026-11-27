@@ -218,4 +218,13 @@ body,
     background-position: 0% 50%;
   }
 }
-.personal-entry { display: flex; justify-content: center; gap: 1rem; padding: .35rem; font-size: .85rem; color: #4b5eaa; } .dark .personal-entry { color: #b8c2ff; }
+.typing-touch-input { display: none; }
+@media (max-width: 600px) {
+  .typing-touch-input {
+    display: block;
+    width: min(15rem, 75vw);
+    min-height: 2.5rem;
+    resize: none;
+    font-size: 16px;
+  }
+}

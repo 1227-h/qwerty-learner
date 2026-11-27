@@ -371,7 +371,6 @@ export default function WordComponent({ word, onFinish }: { word: Word; onFinish
 
   return (
     <>
-      <InputHandler updateInput={handleUpdateInput} onImeText={showImeTipForAWhile} />
       <div
         lang={currentLanguageCategory !== 'code' ? currentLanguageCategory : 'en'}
         className="flex flex-col items-center justify-center pb-1 pt-4"
@@ -386,14 +385,14 @@ export default function WordComponent({ word, onFinish }: { word: Word; onFinish
           <div
             onMouseEnter={() => handleHoverWord(true)}
             onMouseLeave={() => handleHoverWord(false)}
-            className={`flex items-center ${isTextSelectable && 'select-all'} justify-center ${wordState.hasWrong ? style.wrong : ''}`}
+            className={`flex max-w-[90vw] flex-wrap items-center ${isTextSelectable && 'select-all'} justify-center sm:max-w-none ${wordState.hasWrong ? style.wrong : ''}`}
           >
             {wordState.displayWord.split('').map((t, index) => {
               return <Letter key={`${index}-${t}`} letter={t} visible={getLetterVisible(index)} state={wordState.letterStates[index]} />
             })}
           </div>
           {pronunciationIsOpen && (
-            <div className="absolute -right-12 top-1/2 h-9 w-9 -translate-y-1/2 transform ">
+            <div className="mx-auto h-8 w-8 sm:absolute sm:-right-12 sm:top-1/2 sm:h-9 sm:w-9 sm:-translate-y-1/2">
               <Tooltip content={`快捷键${CTRL} + J`}>
                 <WordPronunciationIcon
                   word={word}
@@ -407,6 +406,7 @@ export default function WordComponent({ word, onFinish }: { word: Word; onFinish
           )}
         </div>
       </div>
+      <InputHandler updateInput={handleUpdateInput} onImeText={showImeTipForAWhile} />
       <TipAlert className="fixed bottom-10 right-3" show={showTipAlert} setShow={setShowTipAlert} />
       <TipAlert
         className="fixed bottom-10 left-4"
